@@ -16,6 +16,12 @@ MongoDB receives starter services, portfolio projects, testimonials, pricing pac
 
 Run npm run build, then npm start. Express serves the compiled frontend from frontend/dist and the API from backend. Configure CLIENT_URL to the deployed site origin, along with the MongoDB URI, admin credentials, and JWT secret.
 
+### Deploy to Vercel
+
+Import the repository with the project root set to the repository root. The included `vercel.json` builds the Vite site from `frontend/`, serves its output from `frontend/dist`, rewrites client-side routes to `index.html`, and exposes the Express API through `/api/*`.
+
+Add the production environment variables in Vercel Project Settings → Environment Variables. Copy the required variable names from `.env.example`; use a MongoDB Atlas connection string reachable by Vercel, a strong `JWT_SECRET`, and your production admin credentials. Add the SMTP variables if contact form email notifications should be delivered. The local `.env` file is git-ignored and is not uploaded to Vercel. Redeploy after saving environment variables.
+
 ## Admin capabilities
 
 - Overview statistics and recent inquiries

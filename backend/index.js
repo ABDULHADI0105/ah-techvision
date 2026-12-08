@@ -25,7 +25,19 @@ const userSchema = new mongoose.Schema({
 }, { timestamps: true });
 const User = mongoose.model('User', userSchema);
 const tokenSecret = process.env.JWT_SECRET;
-function requireDatabase(_req,res,next){if(mongoose.connection.readyState!==1)return res.status(503).json({error:'MongoDB is unavailable. Check Atlas Network Access and allow this server IP.'});next();}
+let databaseConnection;
+async function connectDatabase() {
+  if (mongoose.connection.readyState === 1) return;
+  if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI is not configured.');
+  if (!databaseConnection) {
+    databaseConnection = mongoose.connect(process.env.MONGODB_URI).then(seed).catch(error => {
+      databaseConnection = undefined;
+      throw error;
+    });
+  }
+  await databaseConnection;
+}
+async function requireDatabase(_req,res,next){try{await connectDatabase();next();}catch(error){console.error('MongoDB connection failed:',error.message);res.status(503).json({error:'MongoDB is unavailable. Check the Vercel MONGODB_URI and Atlas Network Access settings.'});}}
 const inquiryRecipient = process.env.INQUIRY_TO_EMAIL || 'siddiqui.hadi0104@gmail.com';
 const mailTransport = process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS
   ? nodemailer.createTransport({
@@ -145,8 +157,12 @@ app.use((err,_req,res,_next)=>{console.error(err);res.status(500).json({error:'S
 const serverDir=path.dirname(fileURLToPath(import.meta.url));
 app.use(express.static(path.resolve(serverDir,'../frontend/dist')));
 app.get('*',(req,res,next)=>{if(req.path.startsWith('/api/'))return next();res.sendFile(path.resolve(serverDir,'../frontend/dist/index.html'),error=>{if(error)next();});});
-const port=process.env.PORT||5000;
-if(!process.env.MONGODB_URI)console.warn('MONGODB_URI is not configured.');
-if(!process.env.JWT_SECRET)console.warn('JWT_SECRET is not configured.');
-mongoose.connect(process.env.MONGODB_URI||'mongodb://127.0.0.1:27017/ah-techvision').then(seed).then(()=>console.log('MongoDB connected; default content ready.')).catch(error=>console.error('MongoDB connection failed:',error.message));
-app.listen(port,()=>console.log(`AH TECHVISION API listening on ${port}`));
+export default app;
+
+if (!process.env.VERCEL) {
+  const port=process.env.PORT||5000;
+  if(!process.env.MONGODB_URI)console.warn('MONGODB_URI is not configured.');
+  if(!process.env.JWT_SECRET)console.warn('JWT_SECRET is not configured.');
+  connectDatabase().then(()=>console.log('MongoDB connected; default content ready.')).catch(error=>console.error('MongoDB connection failed:',error.message));
+  app.listen(port,()=>console.log(`AH TECHVISION API listening on ${port}`));
+}
