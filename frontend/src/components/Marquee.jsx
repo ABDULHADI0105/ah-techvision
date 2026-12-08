@@ -1,0 +1,3 @@
+import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Asterisk, Check, CheckCircle2, ChevronDown, Circle, Code2, Dribbble, Figma, Globe2, Instagram, Layers3, Linkedin, Menu, Monitor, Palette, Send, ShoppingBag, Sparkles, Star, WandSparkles, X, Zap } from 'lucide-react';
+import { Eyebrow, Button } from './common.jsx';
+export function Marquee(){return <div className="marquee"><div className="marquee-track">{['DIGITAL CRAFT','THOUGHTFUL DESIGN','BUILT TO PERFORM','GOOD PEOPLE, GOOD WORK','DIGITAL CRAFT','THOUGHTFUL DESIGN','BUILT TO PERFORM','GOOD PEOPLE, GOOD WORK'].map((x,i)=><span key={i}>{x}<Asterisk size={17}/></span>)}</div></div>}

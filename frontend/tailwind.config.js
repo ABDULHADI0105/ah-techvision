@@ -1,0 +1,1 @@
+export default { content: ['./frontend/index.html', './frontend/src/**/*.{js,jsx}'], theme: { extend: { colors: { ink: '#090b0f', panel: '#101319', line: '#252a31', lime: '#d4fa58', muted: '#959ba6' }, fontFamily: { sans: ['DM Sans', 'sans-serif'], display: ['Manrope', 'sans-serif'] } } }, plugins: [] };
