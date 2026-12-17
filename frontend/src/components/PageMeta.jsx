@@ -1,4 +1,4 @@
-﻿import { useEffect } from 'react';
+import { useEffect } from 'react';
 
 export function PageMeta({title,description,image,keywords,structuredData}) {
   useEffect(() => {
@@ -16,7 +16,7 @@ export function PageMeta({title,description,image,keywords,structuredData}) {
     setMeta('meta[property="og:description"]','content',description);
     setMeta('meta[property="og:url"]','content',canonicalUrl);
     setMeta('meta[property="og:type"]','content','website');
-    setMeta('meta[property="og:site_name"]','content','AH TECHVISION');
+    setMeta('meta[property="og:site_name"]','content','PRIME WEB');
     setMeta('meta[property="og:image"]','content',image);
     setMeta('meta[name="twitter:card"]','content',image?'summary_large_image':'summary');
     setMeta('meta[name="twitter:title"]','content',title);

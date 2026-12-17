@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Asterisk } from 'lucide-react';
 import { Eyebrow, Button } from './common.jsx';
 
@@ -34,6 +34,6 @@ export function Hero({content}) {
       <div className="hero-proof"><div className="proof-avatars"><span>AH</span><span>✳</span><span>✺</span></div><div><strong>Small studio. Big thinking.</strong><small>Considered work, made together.</small></div><div className="proof-separator"/><div><span className="proof-number">4.9</span><span className="stars">★★★★★</span><small>Client experience</small></div></div>
     </div></div>
     <div className="hero-scroll"><span className="hero-scroll-label">SCROLL TO EXPLORE</span><span className="hero-scroll-line"><i/></span></div>
-    <span className="hero-corner-mark"><Asterisk size={20}/> AH TECHVISION</span>
+    <span className="hero-corner-mark"><Asterisk size={20}/> PRIME WEB</span>
   </section>;
 }

@@ -1,4 +1,4 @@
-# AH TECHVISION
+# PRIME WEB
 
 Premium digital agency website and studio admin dashboard, built with React, Vite, Tailwind CSS, Express, MongoDB, and JWT.
 
@@ -25,8 +25,13 @@ Add the production environment variables in Vercel Project Settings → Environm
 ## Admin capabilities
 
 - Overview statistics and recent inquiries
-- Create, edit, and delete services, portfolio projects, testimonials, pricing packages, and FAQs
+- Create, edit, reorder, publish, and delete services, portfolio projects, testimonials, pricing packages, and FAQs
 - Review inquiries and update their status
 - Edit public website copy, business contact details, and social links
 
 All admin API routes require a signed JWT. Passwords are read only from environment variables; a bcrypt hash may be used in ADMIN_PASSWORD.
+
+
+## Portfolio screenshot previews
+
+Portfolio projects support a thumbnail and full-page homepage screenshot. Upload both from the admin editor, or save a project with its public URL and use **Generate screenshot from URL**. Screenshot generation uses Playwright Chromium; install the browser on the server with `npx playwright install chromium`. The generated thumbnail and full-page capture are saved in the existing MongoDB project record. For Vercel deployments, confirm the function can include and launch Chromium; otherwise use manual screenshot uploads or host the API on a server with Chromium installed.

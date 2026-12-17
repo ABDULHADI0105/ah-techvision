@@ -34,7 +34,7 @@ export default function AuthPage() {
   return <div className="login-page">
     <Link to="/" className="login-back"><ArrowLeft size={16}/> Back to the website</Link>
     <div className="login-card">
-      <Link className="brand" to="/"><span className="brand-symbol">ah<span>.</span></span><span className="brand-copy">TECHVISION<small>Digital studio</small></span></Link>
+      <Link className="brand" to="/"><span className="brand-symbol">P<span>.</span></span><span className="brand-copy">PRIME WEB<small>Digital studio</small></span></Link>
       <Eyebrow>{registering ? 'Create your account' : 'Welcome to the studio'}</Eyebrow>
       <h1>{registering ? <>A good place<br/>to begin.</> : <>Good to see<br/>you again.</>}</h1>
       <p>{registering ? 'Create an account to keep your project details close.' : 'Sign in with your account email or the studio admin username.'}</p>
@@ -70,7 +70,7 @@ export function AccountPage() {
   }, []);
   function signOut() { localStorage.removeItem('ah-token'); navigate('/login', { replace: true }); }
   return <div className="login-page"><div className="login-card account-card">
-    <Link className="brand" to="/"><span className="brand-symbol">ah<span>.</span></span><span className="brand-copy">TECHVISION<small>Your account</small></span></Link>
+    <Link className="brand" to="/"><span className="brand-symbol">P<span>.</span></span><span className="brand-copy">PRIME WEB<small>Your account</small></span></Link>
     <Eyebrow>Client space</Eyebrow><h1>{user ? 'Hello, ' + user.name.split(' ')[0] + '.' : 'Your space.'}</h1>
     {error ? <p className="admin-error">{error}</p> : user ? <><p>You’re signed in with {user.email}.</p><div className="account-note"><CheckCircle2 size={17}/> You’re all set. Get in touch whenever you’re ready to discuss a project.</div><Link className="button button-lime" to="/#contact">Start a project<ArrowUpRight size={16}/></Link></> : <p>Loading your account…</p>}
     <button className="account-signout" onClick={signOut}>Sign out</button>
