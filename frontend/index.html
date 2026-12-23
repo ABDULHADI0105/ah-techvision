@@ -585,6 +585,56 @@
     #scroll-progress,.menu-toggle,.mobile-menu{ display:none !important; }
     html.js-anim *{ opacity:1 !important; transform:none !important; filter:none !important; }
   }
+
+  /* ---------- desktop call popup (tel: links stay on this page) ---------- */
+  .call-popup-backdrop{
+    position:fixed; inset:0; z-index:120;
+    display:flex; align-items:center; justify-content:center; padding:20px;
+    background:rgba(3,8,18,.62);
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    opacity:0; visibility:hidden; pointer-events:none;
+    transition:opacity .3s ease, visibility 0s linear .3s;
+  }
+  .call-popup-backdrop.open{
+    opacity:1; visibility:visible; pointer-events:auto;
+    transition:opacity .3s ease, visibility 0s;
+  }
+  .call-popup-backdrop[hidden]{ display:none; }
+  .call-popup{
+    position:relative; width:min(420px,100%);
+    background:linear-gradient(155deg,#0e1c34 0%,#070b14 60%,#06231b 135%);
+    color:var(--dark-ink); border:1px solid var(--dark-line); border-radius:20px;
+    padding:34px 30px 28px; text-align:center;
+    box-shadow:0 34px 80px rgba(2,10,28,.55), 0 18px 44px rgba(0,110,255,.16);
+    opacity:0; transform:translateY(22px) scale(.96); filter:blur(4px);
+    transition:opacity .34s ease, transform .46s cubic-bezier(.22,1,.36,1), filter .34s ease;
+  }
+  .call-popup-backdrop.open .call-popup{ opacity:1; transform:none; filter:none; }
+  .call-popup-icon{
+    width:58px; height:58px; margin:0 auto 16px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(77,148,255,.14); border:1px solid var(--dark-line); color:var(--dark-accent);
+  }
+  .call-popup h2{ font-size:15px; font-weight:800; letter-spacing:.12em; color:var(--dark-muted); }
+  .call-popup-number{
+    font-family:"Archivo","Manrope",sans-serif; font-size:clamp(28px,7vw,36px); font-weight:800;
+    letter-spacing:.01em; margin-top:8px; white-space:nowrap;
+  }
+  .call-popup-note{ color:var(--dark-muted); font-size:15px; margin-top:10px; }
+  .call-popup-actions{ display:grid; gap:10px; margin-top:24px; }
+  .call-popup-actions .btn{ width:100%; }
+  .call-popup .btn-outline-d{ background:transparent; }
+  .call-popup-status{ min-height:22px; margin-top:12px; font-size:14.5px; font-weight:700; color:#4ade80; }
+  .call-popup-close{
+    position:absolute; top:12px; right:12px; width:42px; height:42px; padding:0;
+    display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
+    background:transparent; color:var(--dark-muted);
+    border:1px solid transparent; border-radius:11px;
+    transition:background .25s ease, color .25s ease, border-color .25s ease, transform .3s cubic-bezier(.22,1,.36,1);
+  }
+  .call-popup-close:hover{ background:rgba(77,148,255,.13); color:var(--dark-ink); border-color:var(--dark-line); transform:rotate(90deg); }
+  .call-popup-close:focus-visible, .call-popup .btn:focus-visible{ outline:2px solid var(--dark-accent); outline-offset:2px; }
+  @media print{ .call-popup-backdrop{ display:none !important; } }
 </style>
 <script>
   /* Arm scroll animations before first paint; fail-safe disarms if the
@@ -1174,6 +1224,25 @@
   </div>
 </footer>
 
+<div class="call-popup-backdrop" id="call-popup-backdrop" hidden>
+  <div class="call-popup" role="dialog" aria-modal="true" aria-labelledby="call-popup-title" aria-describedby="call-popup-note">
+    <button class="call-popup-close" id="call-popup-close" type="button" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <div class="call-popup-icon" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+    </div>
+    <h2 id="call-popup-title">CALL / WHATSAPP</h2>
+    <p class="call-popup-number">0312 2435996</p>
+    <p class="call-popup-note" id="call-popup-note">Call us on this number from your phone, copy it, or chat with us on WhatsApp.</p>
+    <div class="call-popup-actions">
+      <button class="btn btn-primary" id="call-popup-copy" type="button">Copy number</button>
+      <a class="btn btn-wa" href="https://wa.me/923122435996?text=Hi%20PrimeWebConnect%2C%20I%27d%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+    <p class="call-popup-status" id="call-popup-status" role="status" aria-live="polite"></p>
+  </div>
+</div>
+
 <script>
 (function(){
   /* Before / After toggle */
@@ -1469,6 +1538,93 @@
   function onBreakpoint(ev){ if (ev.matches) setOpen(false); }
   if (desktop.addEventListener) desktop.addEventListener('change', onBreakpoint);
   else if (desktop.addListener) desktop.addListener(onBreakpoint);
+})();
+</script>
+<script>
+(function(){
+  /* Desktop call popup: a tel: click on a computer would hand the visitor
+     off to another app/website, so keep them on this page and show the
+     number with Copy + WhatsApp instead. Touch devices keep the normal
+     tel: dialer behavior untouched. */
+  var backdrop = document.getElementById('call-popup-backdrop');
+  var closeBtn = document.getElementById('call-popup-close');
+  var copyBtn = document.getElementById('call-popup-copy');
+  var status = document.getElementById('call-popup-status');
+  if (!backdrop || !closeBtn || !copyBtn) return;
+
+  var NUMBER = '03122435996';
+  var lastTrigger = null;
+  var hideTimer = null;
+  var copyTimer = null;
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function isDesktop(){
+    /* Mouse/trackpad as the primary pointer = desktop. Phones/tablets
+       report a coarse primary pointer and keep the native dialer. */
+    return window.matchMedia('(pointer: fine) and (hover: hover)').matches;
+  }
+  function isOpen(){ return backdrop.classList.contains('open'); }
+
+  function openPopup(trigger){
+    lastTrigger = trigger || null;
+    status.textContent = '';
+    copyBtn.textContent = 'Copy number';
+    if (hideTimer){ clearTimeout(hideTimer); hideTimer = null; }
+    backdrop.hidden = false;
+    void backdrop.offsetWidth; /* render closed before animating in */
+    backdrop.classList.add('open');
+    closeBtn.focus();
+  }
+  function closePopup(){
+    if (!isOpen()) return;
+    backdrop.classList.remove('open');
+    hideTimer = setTimeout(function(){ if (!isOpen()) backdrop.hidden = true; }, reducedMotion ? 0 : 320);
+    if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
+    lastTrigger = null;
+  }
+
+  var telLinks = document.querySelectorAll('a[href^="tel:"]');
+  for (var i = 0; i < telLinks.length; i++){
+    telLinks[i].addEventListener('click', function(ev){
+      if (!isDesktop()) return; /* mobile: normal dialer */
+      ev.preventDefault();
+      openPopup(this);
+    });
+  }
+
+  closeBtn.addEventListener('click', closePopup);
+
+  /* Outside click (on the backdrop, not the card) closes. */
+  backdrop.addEventListener('click', function(ev){
+    if (ev.target === backdrop) closePopup();
+  });
+
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape' && isOpen()) closePopup();
+  });
+
+  copyBtn.addEventListener('click', function(){
+    function done(){
+      copyBtn.textContent = 'Number copied ✓';
+      status.textContent = 'Copied: 0312 2435996';
+      if (copyTimer) clearTimeout(copyTimer);
+      copyTimer = setTimeout(function(){
+        copyBtn.textContent = 'Copy number';
+        status.textContent = '';
+      }, 2600);
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = NUMBER; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e){ status.textContent = 'Number: 0312 2435996'; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(NUMBER).then(done, fallback);
+    } else { fallback(); }
+  });
 })();
 </script>
 </body>
