@@ -1243,6 +1243,7 @@ footer.site{background:#142B45}
 .mobile-menu{background:#142B45;box-shadow:none}
 .call-popup,.wa-float{box-shadow:0 12px 30px rgba(20,43,69,.22)}
 </style>
+<style>#cursor-ring{display:none!important}</style>
 </head>
 <body>
 <div class="preloader" id="preloader" aria-hidden="true">
@@ -2096,42 +2097,6 @@ footer.site{background:#142B45}
     });
   } catch(e){}
 
-  /* ---- custom cursor ring: desktop hover-capable devices only,
-         native cursor stays visible, "[ OPEN ]" disc over portfolio cards ---- */
-  try {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    var ring = document.createElement('div');
-    ring.id = 'cursor-ring';
-    ring.setAttribute('aria-hidden', 'true');
-    var label = document.createElement('span');
-    label.className = 'cursor-label';
-    label.textContent = '[ OPEN ]';
-    ring.appendChild(label);
-    document.body.appendChild(ring);
-
-    var tx = -100, ty = -100, x = -100, y = -100, down = false;
-    document.addEventListener('mousemove', function(ev){
-      tx = ev.clientX; ty = ev.clientY;
-      ring.classList.add('on');
-    }, { passive: true });
-    document.addEventListener('mouseleave', function(){ ring.classList.remove('on'); });
-    document.addEventListener('mousedown', function(){ down = true; });
-    document.addEventListener('mouseup', function(){ down = false; });
-    document.addEventListener('mouseover', function(ev){
-      var t = ev.target;
-      var overCard = t.closest && t.closest('.proj');
-      var overLink = !overCard && t.closest && t.closest('a, button, summary, input, select, textarea');
-      ring.classList.toggle('is-open', !!overCard);
-      ring.classList.toggle('is-link', !!overLink);
-    }, { passive: true });
-
-    (function loop(){
-      x += (tx - x) * 0.18;
-      y += (ty - y) * 0.18;
-      ring.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-50%) scale(' + (down ? 0.88 : 1) + ')';
-      requestAnimationFrame(loop);
-    })();
-  } catch(e){}
 })();
 </script>
 <script>
