@@ -3,3 +3,5 @@ dist/
 frontend/dist/
 .env
 .DS_Store
+frontend/public/images/
+frontend/public/og-primewebconnect.jpg
