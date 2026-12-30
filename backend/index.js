@@ -21,7 +21,7 @@ app.use(cors({ origin: (origin, callback) => callback(null, !origin || allowedOr
 app.use(express.json({ limit: '20mb' }));
 const itemSchema = new mongoose.Schema({ type: { type: String, required: true, index: true }, title: String, description: String, image: String, price: String, adminPricePkr: { type: Number, min: 0 }, featured: Boolean, status: String, data: mongoose.Schema.Types.Mixed }, { timestamps: true });
 const Item = mongoose.model('Item', itemSchema);
-const inquirySchema = new mongoose.Schema({ name: { type: String, required: true }, email: { type: String, required: true }, company: String, service: String, budget: String, message: { type: String, required: true }, status: { type: String, default: 'New' } }, { timestamps: true });
+const inquirySchema = new mongoose.Schema({ name: { type: String, required: true }, email: { type: String, required: true }, company: String, phone: String, website: String, service: String, budget: String, message: { type: String, required: true }, status: { type: String, default: 'New' } }, { timestamps: true });
 const Inquiry = mongoose.model('Inquiry', inquirySchema);
 const contentSchema = new mongoose.Schema({ key: { type: String, unique: true }, value: mongoose.Schema.Types.Mixed }, { timestamps: true });
 const Content = mongoose.model('Content', contentSchema);
@@ -77,7 +77,7 @@ async function seed() { for (const [type, records] of Object.entries({services:d
 const publicSiteOrigin = req => (process.env.SEO_SITE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
 const sitemapXmlEscape = value => String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
 app.get('/robots.txt',(req,res)=>{const origin=publicSiteOrigin(req);res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /login\nDisallow: /register\nDisallow: /account\nSitemap: ${origin}/sitemap.xml\n`);});
-app.get('/sitemap.xml',async(req,res)=>{const origin=publicSiteOrigin(req);let projects=[];if(mongoose.connection.readyState===1){try{projects=await Item.find({type:'projects'}).select('title data.slug').lean();}catch{}}const slugs=projects.map(project=>project.data?.slug||project.title?.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')).filter(Boolean);const pages=['',...slugs.map(slug=>`work/${slug}`)];const entries=pages.map((page,index)=>`<url><loc>${sitemapXmlEscape(origin+(page?`/${page}`:''))}</loc><changefreq>${index?'monthly':'weekly'}</changefreq><priority>${index?'0.7':'1.0'}</priority></url>`).join('');res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${entries}</urlset>`);});
+app.get('/sitemap.xml',async(req,res)=>{const origin=publicSiteOrigin(req);let projects=[];if(mongoose.connection.readyState===1){try{projects=await Item.find({type:'projects'}).select('title data.slug').lean();}catch{}}const slugs=projects.map(project=>project.data?.slug||project.title?.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')).filter(Boolean);const pages=['','book-a-free-call',...slugs.map(slug=>`work/${slug}`)];const entries=pages.map((page,index)=>`<url><loc>${sitemapXmlEscape(origin+(page?`/${page}`:''))}</loc><changefreq>${index?'monthly':'weekly'}</changefreq><priority>${index?'0.7':'1.0'}</priority></url>`).join('');res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${entries}</urlset>`);});
 app.get('/api/health',async(_req,res)=>{try{await connectDatabase();res.json({ok:true,database:'connected'});}catch(error){console.error('Health check MongoDB connection failed:',error.message);res.status(503).json({ok:false,database:'disconnected'});}});
 app.get('/api/public',requireDatabase,async(_req,res)=>{ try { const [services,projects,testimonials,packages,faqs,entries]=await Promise.all([...'services projects testimonials packages faqs'.split(' ').map(type=>Item.find({type}).select('-adminPricePkr').sort({createdAt:1}).lean()),Content.find().lean()]); const content=Object.fromEntries(entries.map(e=>[e.key,e.value])); const publishedProjects=projects.filter(p=>p.status!=='draft'&&p.status!=='unpublished'&&p.data?.published!==false).sort((a,b)=>(Number(b.data?.order)||0)-(Number(a.data?.order)||0)).map(p=>{if(!p.data?.fullPageScreenshot)return p;const {fullPageScreenshot,...data}=p.data;return {...p,data};}); res.json({services,projects:publishedProjects,testimonials,packages,faqs,content}); } catch {res.status(500).json({error:'Unable to load website content.'});} });
 app.get('/api/public/projects/:id/screenshot',requireDatabase,async(req,res)=>{try{const project=await Item.findOne({_id:req.params.id,type:'projects'}).select('status data').lean();if(!project||project.status==='draft'||project.status==='unpublished'||project.data?.published===false)return res.status(404).json({error:'Screenshot not found.'});if(!project.data?.fullPageScreenshot)return res.status(404).json({error:'No full-page screenshot has been uploaded.'});res.set('Cache-Control','public, max-age=3600, stale-while-revalidate=86400');res.json({image:project.data.fullPageScreenshot});}catch{return res.status(404).json({error:'Screenshot not found.'});}});
@@ -89,6 +89,8 @@ app.post('/api/inquiries',requireDatabase, async (req, res) => {
     name: z.string().trim().min(2).max(100),
     email: z.string().trim().email().max(160),
     company: z.string().max(120).optional(),
+    phone: z.string().max(40).optional(),
+    website: z.string().max(200).optional(),
     service: z.string().max(120).optional(),
     budget: z.string().max(80).optional(),
     message: z.string().trim().min(10).max(3000)
@@ -116,16 +118,20 @@ app.post('/api/inquiries',requireDatabase, async (req, res) => {
         'Name: ' + entry.name,
         'Email: ' + entry.email,
         'Company: ' + (entry.company || 'Not provided'),
+        'Phone: ' + (entry.phone || 'Not provided'),
+        'Website: ' + (entry.website || 'Not provided'),
         'Service: ' + (entry.service || 'Not selected'),
         'Budget: ' + (entry.budget || 'Not provided'),
         '',
         'Message:',
         entry.message
       ].join('\n');
-      const html = '<h2>New PRIME WEB inquiry</h2>' +
+      const html = '<h2>New PrimeWebConnect inquiry</h2>' +
         '<p><b>Name:</b> ' + safe.name + '</p>' +
         '<p><b>Email:</b> ' + safe.email + '</p>' +
         '<p><b>Company:</b> ' + (safe.company || 'Not provided') + '</p>' +
+        '<p><b>Phone:</b> ' + (safe.phone || 'Not provided') + '</p>' +
+        '<p><b>Website:</b> ' + (safe.website || 'Not provided') + '</p>' +
         '<p><b>Service:</b> ' + (safe.service || 'Not selected') + '</p>' +
         '<p><b>Budget:</b> ' + (safe.budget || 'Not provided') + '</p>' +
         '<p><b>Message:</b><br/>' + safe.message.replace(/\r?\n/g, '<br/>') + '</p>';
@@ -133,11 +139,12 @@ app.post('/api/inquiries',requireDatabase, async (req, res) => {
         from: { name: process.env.SMTP_FROM_NAME || 'PRIME WEB SMTP', address: process.env.EMAIL_FROM || process.env.SMTP_FROM || process.env.SMTP_USER },
         to: inquiryRecipient,
         replyTo: entry.email,
-        subject: 'New PRIME WEB inquiry from ' + entry.name,
+        subject: 'New PrimeWebConnect inquiry from ' + entry.name,
         text,
         html
       });
       emailSent = true;
+      try { await mailTransport.sendMail({ from: { name: 'PrimeWebConnect', address: process.env.EMAIL_FROM || process.env.SMTP_FROM || process.env.SMTP_USER }, to: entry.email, subject: 'Thank you for contacting PrimeWebConnect', text: 'Hi ' + entry.name + ',\n\nThank you for your enquiry. We have received your message and will reply soon.\n\nPrimeWebConnect\nprimewebconnect1@gmail.com\nWhatsApp: 03122435996' }); } catch(e){ console.error('Confirmation email failed:', e.message); }
     } catch (error) {
       console.error('Inquiry email delivery failed:', error.message);
     }

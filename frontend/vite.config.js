@@ -11,6 +11,7 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         app: fileURLToPath(new URL('./app.html', import.meta.url)),
+        book: fileURLToPath(new URL('./book-a-free-call.html', import.meta.url)),
       },
     },
   },
