@@ -288,6 +288,24 @@ footer{padding:48px 0 64px}footer h3{font-size:18px}.copy{margin-top:32px;paddin
 .contact a.biglink{font-size:20px}footer{padding:40px 0 76px}
 }
 @media(prefers-reduced-motion:reduce){.panel,.view img{transition:none}}
+</style><style>
+#services{background:#F3F6F8}
+#services .sub{max-width:640px;margin-bottom:36px}
+.svc-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc-card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:28px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.svc-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(15,34,54,.10);border-color:#0F766E}
+.svc-icon{width:48px;height:48px;border-radius:12px;background:#E6F4F1;color:#0F766E;display:grid;place-items:center;margin-bottom:18px}
+.svc-icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc-card h3{font-family:'Bricolage Grotesque',Inter,sans-serif;color:#0F2236;font-size:20px;margin-bottom:8px}
+.svc-good{font-size:14px;color:#0F766E;font-weight:600;margin:14px 0 10px}
+.svc-card ul{list-style:none;padding:0;margin:0;font-size:14px}
+.svc-card li{padding:5px 0 5px 22px;position:relative}
+.svc-card li:before{content:"\2713";position:absolute;left:0;color:#0F766E;font-weight:700}
+.svc-cta{margin-top:36px;background:#0F2236;color:#fff;border-radius:16px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.svc-cta p{color:#CBD5E1;margin:4px 0 0}
+@media(max-width:900px){.svc-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.svc-cards{grid-template-columns:1fr}.svc-card{padding:22px}}
+@media(prefers-reduced-motion:reduce){.svc-card{transition:none}.svc-card:hover{transform:none}}
 </style></head><body>
 <header><div class="wrap nav"><a class="logo" href="#"><img src="/images/logo.png" alt="PrimeWebConnect logo" width="128" height="128">PrimeWebConnect</a>
 <nav><a href="#hero">Home</a><a href="#work">Our Work</a><a href="#services">Services</a><a href="#about">About Us</a><a href="#contact">Contact</a></nav>
@@ -308,85 +326,11 @@ footer{padding:48px 0 64px}footer h3{font-size:18px}.copy{margin-top:32px;paddin
 <main id="work"><section class="work2"><div class="wrap"><h2>Selected work</h2><p class="intro">Four recent websites. Select a project to open it, then hover over the screenshot to scroll through the page.</p><div class="panels" id="panels"><div class="panel active" style="--accent:#E86A17" tabindex="0" role="button" aria-expanded="true" aria-label="Open ProPadel project"><div class="strip"><img src="/images/propadel.webp" alt="ProPadel website preview" loading="lazy" decoding="async"><div class="sname">ProPadel</div></div><div class="detail"><div class="browser2"><div class="bar2"><i></i><i></i><i></i><span>propadel.ae</span></div><div class="view"><img loading="lazy" decoding="async" src="/images/propadel-full.webp" alt="Screenshot of propadel.ae"></div></div><div class="meta"><h3>ProPadel</h3><span class="ind">Padel retail, e-commerce</span><p class="need">A padel store where players can find rackets, shoes and accessories and buy online.</p><ul class="built"><li>Product categories and filters</li><li>Product pages with clear pricing</li><li>Online checkout</li></ul><a class="visit2" href="https://propadel.ae/" target="_blank" rel="noopener">Visit website</a></div></div></div><div class="panel" style="--accent:#C39A3B" tabindex="0" role="button" aria-expanded="false" aria-label="Open Custom Building Solutions project"><div class="strip"><img src="/images/cbsnaples.webp" alt="Custom Building Solutions website preview" loading="lazy" decoding="async"><div class="sname">Custom Building Solutions</div></div><div class="detail"><div class="browser2"><div class="bar2"><i></i><i></i><i></i><span>cbsnaples.com</span></div><div class="view"><img loading="lazy" decoding="async" src="/images/cbsnaples-full.webp" alt="Screenshot of cbsnaples.com"></div></div><div class="meta"><h3>Custom Building Solutions</h3><span class="ind">Custom home builder, Naples</span><p class="need">Custom homes on show, with clear routes for Naples homeowners to enquire.</p><ul class="built"><li>Homes and project showcase</li><li>Services and process pages</li><li>Enquiry form and call buttons</li></ul><a class="visit2" href="https://cbsnaples.com/" target="_blank" rel="noopener">Visit website</a></div></div></div><div class="panel" style="--accent:#2563EB" tabindex="0" role="button" aria-expanded="false" aria-label="Open B4 Power Gym project"><div class="strip"><img src="/images/b4powergym.webp" alt="B4 Power Gym website preview" loading="lazy" decoding="async"><div class="sname">B4 Power Gym</div></div><div class="detail"><div class="browser2"><div class="bar2"><i></i><i></i><i></i><span>b4powergym.site</span></div><div class="view"><img loading="lazy" decoding="async" src="/images/b4powergym-full.webp" alt="Screenshot of b4powergym.site"></div></div><div class="meta"><h3>B4 Power Gym</h3><span class="ind">Fitness gym</span><p class="need">Programmes, trainers and membership enquiries in one bold gym website.</p><ul class="built"><li>Programmes and trainer profiles</li><li>Membership information</li><li>Enquiry and contact routes</li></ul><a class="visit2" href="https://b4powergym.site/" target="_blank" rel="noopener">Visit website</a></div></div></div><div class="panel" style="--accent:#B98A2F" tabindex="0" role="button" aria-expanded="false" aria-label="Open Electro Fly Company project"><div class="strip"><img src="/images/electrofly.webp" alt="Electro Fly Company website preview" loading="lazy" decoding="async"><div class="sname">Electro Fly Company</div></div><div class="detail"><div class="browser2"><div class="bar2"><i></i><i></i><i></i><span>electroflycompany.com</span></div><div class="view"><img loading="lazy" decoding="async" src="/images/electrofly-full.webp" alt="Screenshot of electroflycompany.com"></div></div><div class="meta"><h3>Electro Fly Company</h3><span class="ind">Avian supplements, e-commerce</span><p class="need">Premium racing pigeon supplements, explained clearly on every product page.</p><ul class="built"><li>Product catalogue and categories</li><li>Detailed product pages</li><li>Secure checkout</li></ul><a class="visit2" href="https://electroflycompany.com/" target="_blank" rel="noopener">Visit website</a></div></div></div></div><div class="all"><h3>View all work</h3><a class="row2" href="https://runpositivestore.com/" target="_blank" rel="noopener"><span class="rn">runpositivestore.com</span><span class="rt">Patriotic merchandise e-commerce store</span><span class="go">Visit website</span></a><a class="row2" href="https://pcsoxford.co.uk/" target="_blank" rel="noopener"><span class="rn">pcsoxford.co.uk</span><span class="rt">Pest control service website</span><span class="go">Visit website</span></a><a class="row2" href="https://rinjanitrekkingmagic.com/" target="_blank" rel="noopener"><span class="rn">rinjanitrekkingmagic.com</span><span class="rt">Trekking tour booking website</span><span class="go">Visit website</span></a><a class="row2" href="https://cinder-crema-demo.vercel.app/" target="_blank" rel="noopener"><span class="rn">Cinder &amp; Crema</span><span class="rt">Coffee roastery website</span><span class="go">Visit website</span></a><a class="row2" href="https://pilates.net/" target="_blank" rel="noopener"><span class="rn">pilates.net</span><span class="rt">Pilates training and product store</span><span class="go">Visit website</span></a></div></div></section></main>
 
 <section id="services"><div class="wrap">
-<h2>Try it on a website</h2>
-<p class="sub">Pick a service and watch what changes on a sample local business website.</p>
-<div class="svc-grid">
-<div class="svc-list" role="tablist" aria-label="Services">
-<button class="svc-btn on" data-svc="0" role="tab" aria-selected="true">Business website</button>
-<button class="svc-btn" data-svc="1" role="tab" aria-selected="false">E-commerce</button>
-<button class="svc-btn" data-svc="2" role="tab" aria-selected="false">Redesign</button>
-<button class="svc-btn" data-svc="3" role="tab" aria-selected="false">Speed</button>
-<button class="svc-btn" data-svc="4" role="tab" aria-selected="false">SEO</button>
-<button class="svc-btn" data-svc="5" role="tab" aria-selected="false">Graphic design</button>
-</div>
-<div class="sample-col">
-<div class="sample">
-<div class="browserbar"><i></i><i></i><i></i><span class="url">harborplumbing.example</span><span class="example-tag">Example website</span></div>
-<div class="stage">
-
-<div class="pane on biz"><div class="assemble">
-<div class="biz-nav"><div class="biz-logo">Harbor <span>Plumbing</span></div><div class="biz-links"><span>Services</span><span>About</span><span>Reviews</span><span>Contact</span></div></div>
-<h3>Plumbing help in Austin, same week.</h3>
-<p>Leaks, water heaters and bathroom plumbing, done by a local team you can actually reach.</p>
-<button class="biz-cta">Get a quote</button>
-<div class="biz-strip"><div><b>Licensed</b>and insured</div><div><b>Upfront</b>flat pricing</div><div><b>Mon to Sat</b>7am to 7pm</div></div>
-</div></div>
-
-<div class="pane biz">
-<div class="biz-nav"><div class="biz-logo">Harbor <span>Plumbing</span></div><div class="biz-links"><span>Shop</span><span>Cart (2)</span></div></div>
-<h3 style="font-size:32px">Shop parts and kits</h3>
-<div class="products">
-<div class="prod"><div class="ph" style="background:#E0F2F1">🔧</div><b>Leak repair kit</b><span>$24.00</span></div>
-<div class="prod"><div class="ph" style="background:#E3F0FA">🚿</div><b>Shower head</b><span>$39.00</span></div>
-<div class="prod"><div class="ph" style="background:#FEF3C7">🔩</div><b>Valve set</b><span>$18.50</span></div>
-</div>
-<div class="cartbar"><span><b>Cart:</b> 2 items</span><button class="biz-cta">Checkout</button></div>
-</div>
-
-<div class="pane">
-<div class="slider" id="slider">
-<span class="tag" style="left:14px">Before</span><span class="tag" style="right:14px">After</span>
-<div class="side old"><h3>Harbor Plumbing Co.</h3><p>Welcome to our website. We do plumbing. Call us maybe.</p><p style="font-size:13px">Home | Page 2 | Links | Guestbook</p></div>
-<div class="side new" id="newSide"><h3>Plumbing help in Austin, same week.</h3><p>Clear services, upfront pricing and a quote button on every page.</p><button class="biz-cta">Get a quote</button></div>
-<div class="handle" id="handle"></div>
-<input type="range" id="range" min="0" max="100" value="50" aria-label="Drag to compare old and new design">
-</div>
-<p class="note">Drag the handle. This is an example redesign, not a client site.</p>
-</div>
-
-<div class="pane">
-<div class="speed">
-<div class="col"><h4>Before</h4><div class="loadbar slow"><i></i></div>
-<div class="skel" style="height:90px"></div><div class="skel" style="height:16px;width:80%"></div><div class="skel" style="height:16px;width:60%"></div></div>
-<div class="col"><h4>After</h4><div class="loadbar fast"><i></i></div>
-<div class="skel" style="height:90px;background:#123B5C"></div><div class="skel" style="height:16px;width:80%;background:#BFE3DB"></div><div class="skel" style="height:16px;width:60%;background:#BFE3DB"></div></div>
-</div>
-<p class="note">Illustration only. We measure your real site before and after, and show you both numbers.</p>
-</div>
-
-<div class="pane">
-<div class="serp">
-<div class="site">Harbor Plumbing<small>harborplumbing.example</small></div>
-<div class="title">Plumber in Austin, TX | Harbor Plumbing, Same Week Service</div>
-<p class="desc">Licensed local plumbers for leaks, water heaters and bathroom plumbing in Austin. Upfront flat pricing and same week appointments. Get a quote today.</p>
-</div>
-<p class="note">How the page title and description can look in Google search results.</p>
-</div>
-
-<div class="pane">
-<div class="creative">
-<div class="flyer"><h3>Water heater<br><span class="accent">checkup week</span></h3><p>Book before Friday and save on your annual service.</p><p style="font-weight:700">Harbor Plumbing<br>(512) 555-0140</p></div>
-<div class="post"><div class="head"><div class="avatar">H</div><div><b style="color:#123B5C">harborplumbing</b><br><small style="color:#64748B">Austin, Texas</small></div></div>
-<div class="img">Same week plumbing help</div><p style="font-size:14px;margin:14px 0 0">Leak? We can be there this week. Link in bio to book.</p></div>
-</div>
-</div>
-
-</div></div>
-<div class="points" id="points"></div>
-<a class="btn" href="/book-a-free-call" id="enquiryBtn">Ask about a business website</a>
-</div>
-</div></div></section>
-
+<h2>What we can build for your business</h2>
+<p class="sub">Website development is our main service. Pick what your business needs, and we will quote it clearly in USD before any work starts.</p>
+<div class="svc-cards"><article class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></div><h3>Business Website Development</h3><p>A professional website that explains what you do and makes it easy for customers to contact you.</p><p class="svc-good">Good for: Local businesses and service companies</p><ul><li>Custom homepage and service pages</li><li>Mobile friendly design</li><li>Contact form and click to call</li><li>Easy to update yourself</li></ul></article><article class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 4h2l2.4 11h10.4l2-8H6"/></svg></div><h3>E-commerce Development</h3><p>An online store where customers can browse products, pay securely and order from their phone.</p><p class="svc-good">Good for: Shops selling products online</p><ul><li>Product and category pages</li><li>Secure checkout and payments</li><li>Cart and order emails</li><li>Stock and coupon setup</li></ul></article><article class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></div><h3>Website Redesign</h3><p>We rebuild an old or slow website into a clean, modern one that customers trust.</p><p class="svc-good">Good for: Businesses with an outdated website</p><ul><li>New modern layout</li><li>Clearer pages and navigation</li><li>Your content moved safely</li><li>Stronger calls to action</li></ul></article><article class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19a9 9 0 1114 0"/><path d="M12 14l4-5"/><circle cx="12" cy="14" r="1.4"/></svg></div><h3>Website Speed Optimization</h3><p>We make your website load faster so visitors stay instead of leaving.</p><p class="svc-good">Good for: Websites that feel slow on mobile</p><ul><li>Image and file optimization</li><li>Caching setup</li><li>Mobile speed fixes</li><li>Before and after check</li></ul></article><article class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><h3>SEO Services</h3><p>We set up your pages so Google understands your business and local customers can find you.</p><p class="svc-good">Good for: Businesses that want Google traffic</p><ul><li>Page titles and descriptions</li><li>Local search setup</li><li>Sitemap and technical fixes</li><li>Clear headings and content structure</li></ul></article><article class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg></div><h3>Graphic Design &amp; Creative Services</h3><p>Flyers, social posts and graphics in the same style as your website and brand.</p><p class="svc-good">Good for: Businesses that post and promote regularly</p><ul><li>Social media posts</li><li>Flyers and banners</li><li>Brand colours and fonts matched</li><li>Files ready to share and print</li></ul></article></div>
+<div class="svc-cta"><div><strong>Not sure which one you need?</strong><p>Book a free call and we will tell you honestly what fits your business.</p></div><a class="btn" href="/book-a-free-call">Book a Free Call</a></div>
+</div></section>
 
 <section class="sec process" id="process"><div class="wrap"><h2>How we work</h2><p class="lead">Five clear steps, agreed with you before we start. You always know what happens next.</p>
 <div class="steps" id="steps"><div class="fill" id="stepsFill"></div><div class="stepgrid">
@@ -450,24 +394,6 @@ const bar=document.getElementById('bottombar');
 new IntersectionObserver(e=>{bar.classList.toggle('show',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)},{threshold:0}).observe(document.getElementById('hero'));
 /* expanding panels */
 document.querySelectorAll('.panel').forEach((el,i,all)=>{const open=()=>all.forEach((x,k)=>{x.classList.toggle('active',k===i);x.setAttribute('aria-expanded',k===i)});el.addEventListener('click',e=>{if(!e.target.closest('a'))open()});el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
-/* services */
-const data=[
-[[["Built around your business","Pages for your services, your area and how customers reach you."],["Easy to update","WordPress, so text and photos can change without a developer."],["Ready for enquiries","Call buttons and a short form on every page."]],"Ask about a business website"],
-[[["Products that are easy to buy","Clear categories, search and product pages that answer questions."],["Secure checkout","Card payments through your own payment account."],["You run the store","Add products, prices and offers yourself."]],"Ask about an online store"],
-[[["Keep what works","Your content and rankings stay, the design catches up."],["Clearer pages","Visitors find services and contact details without hunting."],["Mobile first","Most of your visitors are on a phone, so it is designed for that first."]],"Ask about a redesign"],
-[[["Measured, not guessed","We test your site before and after and show both results."],["Lighter pages","Images and code trimmed so pages open quickly."],["Better on phones","Fast loading where most visitors actually are."]],"Ask about speed"],
-[[["Titles people click","Page titles and descriptions written for your services and area."],["Clean structure","Headings, links and sitemap set up properly."],["Local search basics","Your business details consistent and easy for Google to read."]],"Ask about SEO"],
-[[["Same brand everywhere","Flyers and posts that match your website."],["Ready to post","Sizes for Instagram, Facebook and print."],["Simple to reuse","Templates you can update for the next offer."]],"Ask about design"]];
-const btns=[...document.querySelectorAll('.svc-btn')],panes=[...document.querySelectorAll('.pane')];
-function svc(n){btns.forEach((b,k)=>{b.classList.toggle('on',k===n);b.setAttribute('aria-selected',k===n)});
-panes.forEach((p,k)=>p.classList.toggle('on',k===n));
-document.getElementById('points').innerHTML=data[n][0].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
-document.getElementById('enquiryBtn').textContent=data[n][1]}
-btns.forEach((b,k)=>b.onclick=()=>svc(k));svc(0);
-/* slider */
-const range=document.getElementById('range');
-range.oninput=()=>{const v=range.value;document.getElementById('newSide').style.clipPath=`inset(0 0 0 ${v}%)`;
-document.getElementById('handle').style.left=v+'%'};
 </script>
 <script>
 const faqs=[["How much does a website cost?","It depends on pages and features, so we give a custom quotation in USD after a free consultation. No invented fixed prices."],["How long does a project take?","Timelines depend on scope and how ready your content is. We agree a clear timeline before starting and update you at each stage."],["Can you redesign my current website?","Yes. We keep your content and what already works, and rebuild the design so it is clearer, faster and easier to use on phones."],["How does the free consultation work?","Book a free 30 minute call on the booking page. Times are shown in Central Time, and we talk through your goals and options."],["Do you help after launch?","Yes. Updates, fixes, speed work and custom changes are available by WhatsApp or email after your site goes live."],["What do you need from me to start?","Your business details, services, any logo or photos you have, and examples of websites you like. We guide you through the rest."]];
