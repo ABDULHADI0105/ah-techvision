@@ -12,6 +12,7 @@ export default defineConfig({
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         app: fileURLToPath(new URL('./app.html', import.meta.url)),
         book: fileURLToPath(new URL('./book-a-free-call.html', import.meta.url)),
+        privacy: fileURLToPath(new URL('./privacy-policy.html', import.meta.url)),
       },
     },
   },
