@@ -377,6 +377,18 @@ footer a{min-height:44px;display:flex;align-items:center;color:#DCE6EF}footer{co
  .bottombar a{min-height:52px;display:flex;align-items:center;justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.reveal-init{opacity:1!important;transform:none!important}}
+.about-premium{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:center;margin-top:32px}
+.about-media{position:relative}
+.about-media img{width:100%;height:520px;object-fit:cover;border-radius:20px;border:1px solid var(--line);box-shadow:0 20px 48px rgba(15,34,54,.16);display:block}
+.about-badge{position:absolute;left:20px;bottom:20px;background:rgba(15,34,54,.92);color:#fff;border-radius:14px;padding:14px 18px;font-size:15px;line-height:1.45;box-shadow:0 10px 28px rgba(15,34,54,.25)}
+.about-badge b{display:block;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-size:17px}
+.about-copy .lead{max-width:none}
+.about-copy>p{color:var(--grey)}
+.about-copy .commit{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.about-copy .commit li{border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow);padding:20px;font-size:15px;line-height:1.55;color:var(--grey)}
+.about-copy .commit b{display:block;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-size:17px;margin-bottom:6px}
+@media(max-width:900px){.about-premium{grid-template-columns:1fr;gap:32px}.about-media img{height:340px}}
+@media(max-width:560px){.about-copy .commit{grid-template-columns:1fr}.about-media img{height:260px}.about-badge{left:14px;bottom:14px;right:14px}}
 </style>
 </head><body>
 <header><div class="wrap nav"><a class="logo" href="#"><img src="/images/logo.png" alt="PrimeWebConnect logo" width="128" height="128">PrimeWebConnect</a>
@@ -426,7 +438,9 @@ footer a{min-height:44px;display:flex;align-items:center;color:#DCE6EF}footer{co
 <div class="step"><i></i><h3>Final delivery</h3><p>Launch, basic training, and support after go-live for updates and changes.</p></div>
 </div></div></div></section>
 <section class="sec" id="about"><div class="wrap"><h2>About PrimeWebConnect</h2>
-<div class="aboutgrid about-centered"><div>
+<div class="about-premium">
+<div class="about-media"><img src="/images/about-workspace.webp" alt="A professional workspace with a laptop and desktop computer" loading="lazy" decoding="async" width="1000" height="667"><div class="about-badge"><b>Pakistan-based</b>Working with small businesses in the United States</div></div>
+<div class="about-copy">
 <p class="lead">PrimeWebConnect is a Pakistan-based agency building websites for small businesses in the United States. It is led by Abdul Hadi, a web developer with 5 years of WordPress and website development experience.</p>
 <p>You deal directly with the person building your website. No middlemen, no hand-offs, and honest advice about what your business actually needs.</p>
 <ul class="commit">
