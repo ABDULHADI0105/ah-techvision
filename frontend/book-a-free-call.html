@@ -9,15 +9,15 @@
 <meta property="og:type" content="website"/><meta property="og:url" content="https://primewebconnect.vercel.app/book-a-free-call"/>
 <link rel="icon" type="image/png" href="/images/logo.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#142B45;--teal:#0F9D94;--charcoal:#263445;--bg:#F5F7FA}
+:root{--navy:#0F2236;--teal:#0F766E;--charcoal:#263445;--bg:#F5F7FA}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--charcoal);background:var(--bg)}
 header{background:#fff;border-bottom:1px solid #dbe4ee;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 header img{height:54px;width:auto}nav a{color:var(--navy);text-decoration:none;margin:0 10px;font-weight:600}
 .btn{background:var(--teal);color:#fff!important;padding:11px 18px;border-radius:999px}
 main{max-width:980px;margin:0 auto;padding:48px 20px 64px}
-h1{font-family:Sora,Inter,sans-serif;color:var(--navy);font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 16px}
+h1{font-family:'Bricolage Grotesque',Inter,sans-serif;color:var(--navy);font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 16px}
 .lead{font-size:19px;line-height:1.6;max-width:720px}
 .card{background:#fff;border:1px solid #dbe4ee;border-radius:20px;padding:28px;margin-top:28px}
 .badge{display:inline-block;background:#e6f5f3;color:var(--navy);font-weight:700;padding:7px 12px;border-radius:999px;margin:4px 6px 4px 0}
@@ -27,26 +27,59 @@ footer{background:var(--navy);color:#fff;padding:28px 20px;text-align:center}foo
 @media(max-width:640px){nav a{margin:0 6px}header img{height:44px}.card{padding:20px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"PrimeWebConnect","url":"https://primewebconnect.vercel.app/book-a-free-call","email":"primewebconnect1@gmail.com","telephone":"+92-312-2435996","areaServed":"US"}</script>
-</head><body>
+<style>
+form label{display:block;font-weight:600;color:var(--navy);margin:18px 0 8px}
+form input,form select,form textarea{width:100%;padding:13px 15px;border-radius:10px;border:1px solid #C7D3E0;font:inherit;color:var(--charcoal);background:#fff}
+form [aria-invalid="true"]{border-color:#DC2626;outline:2px solid rgba(220,38,38,.25)}
+.opt{color:#64748B;font-weight:400}.tz-now{color:#475569;font-size:15px;margin:10px 0 0}
+#book-status{border-radius:10px;min-height:24px}
+#book-status.ok{background:#ECFDF5;color:#065F46;padding:12px 14px}
+#book-status.err{background:#FEF2F2;color:#991B1B;padding:12px 14px}
+</style></head><body>
 <header><a href="/" aria-label="PrimeWebConnect home"><img src="/images/booking.webp" alt="PrimeWebConnect logo"/></a>
-<nav aria-label="Primary"><a href="/">Home</a><a href="/#services">Services</a><a href="/#portfolio">Our Work</a><a href="/#about">About Us</a><a href="/#contact">Contact</a><a class="btn" href="/book-a-free-call">Book a Free Call</a></nav></header>
+<nav aria-label="Primary"><a href="/">Home</a><a href="/#services">Services</a><a href="/#work">Our Work</a><a href="/#about">About Us</a><a href="/#contact">Contact</a><a class="btn" href="/book-a-free-call">Book a Free Call</a></nav></header>
 <main>
 <h1>Book Your Free 30-Minute Consultation</h1>
 <p class="lead">Let's discuss your business goals and explore how PrimeWebConnect can help improve your online presence.</p>
-<span class="badge">30 minutes</span><span class="badge">Central Time (America/Chicago)</span><span class="badge">CST / CDT handled automatically</span>
+<span class="badge">30 minutes</span><span class="badge">US time zones</span><span class="badge">Daylight saving handled automatically</span>
 <section class="card" aria-label="Booking">
 <h2>Choose a date and time</h2>
-<p>Appointment times are shown in <strong>Central Time (America/Chicago)</strong>. Daylight saving time (CDT) and standard time (CST) are handled automatically by the booking calendar.</p>
+<p>Pick your US time zone, then a date and a preferred time. We confirm every booking by email, so your time is held once you receive our confirmation.</p>
 <div id="calendly"></div>
+<form id="book-form" novalidate>
+<label for="tz">Your time zone</label>
+<select id="tz">
+<option value="America/New_York">Eastern Time (New York)</option>
+<option value="America/Chicago" selected>Central Time (Chicago)</option>
+<option value="America/Denver">Mountain Time (Denver)</option>
+<option value="America/Phoenix">Arizona Time (Phoenix)</option>
+<option value="America/Los_Angeles">Pacific Time (Los Angeles)</option>
+<option value="America/Anchorage">Alaska Time (Anchorage)</option>
+<option value="Pacific/Honolulu">Hawaii Time (Honolulu)</option>
+</select>
+<p class="tz-now" id="tz-now" aria-live="polite"></p>
+<label for="b-date">Preferred date</label>
+<input id="b-date" type="date" required>
+<label for="b-time">Preferred time (your time zone)</label>
+<select id="b-time" required><option value="">Choose a time</option></select>
+<label for="b-name">Your name</label>
+<input id="b-name" required autocomplete="name">
+<label for="b-email">Business email</label>
+<input id="b-email" type="email" required autocomplete="email">
+<label for="b-note">What would you like to discuss? <span class="opt">(optional)</span></label>
+<textarea id="b-note" rows="3"></textarea>
+<p style="margin-top:22px"><button class="btn" type="submit" id="book-submit" style="border:0;cursor:pointer;font:inherit;font-weight:700">Request this time</button></p>
+<p id="book-status" role="status" aria-live="polite"></p>
+</form>
 <div class="fallback" id="booking-fallback">
-<p><strong>Online booking calendar is being connected.</strong> To book your free consultation now, message us on WhatsApp or email us with a time that works for you in Central Time, and we will confirm your appointment.</p>
+<p><strong>Online booking calendar is being connected.</strong> To book your free consultation now, message us on WhatsApp or email us with a time that works for you in your US time zone, and we will confirm your appointment.</p>
 <p><a class="btn" href="https://wa.me/923122435996?text=Hi%20PrimeWebConnect%2C%20I%27d%20like%20to%20book%20a%20free%2030-minute%20consultation." target="_blank" rel="noopener">Book on WhatsApp</a></p>
 <p>Email: <a href="mailto:primewebconnect1@gmail.com">primewebconnect1@gmail.com</a> · Call/WhatsApp: <a href="tel:+923122435996">03122435996</a></p>
 </div>
 </section>
-<section class="card"><h2>What happens next?</h2><ol><li>Choose an available date and time in Central Time.</li><li>Share your name, business email, and a brief note about your project.</li><li>Receive a booking confirmation by email.</li><li>We meet for 30 minutes and discuss the best next step for your website.</li></ol></section>
+<section class="card"><h2>What happens next?</h2><ol><li>Choose your US time zone, a date and a preferred time.</li><li>Share your name, business email, and a brief note about your project.</li><li>Receive a booking confirmation by email.</li><li>We meet for 30 minutes and discuss the best next step for your website.</li></ol></section>
 </main>
-<footer><p>PrimeWebConnect · <a href="mailto:primewebconnect1@gmail.com">primewebconnect1@gmail.com</a> · <a href="tel:+923122435996">03122435996</a></p><p>&copy; 2027 PrimeWebConnect</p></footer>
+<footer><p>PrimeWebConnect · <a href="mailto:primewebconnect1@gmail.com">primewebconnect1@gmail.com</a> · <a href="tel:+923122435996">03122435996</a></p><p>&copy; <span id="year">2027</span> PrimeWebConnect &middot; <a href="/privacy-policy">Privacy Policy</a></p></footer>
 <script>
 // Set window.CALENDLY_URL (or replace the empty string) once the Calendly link is provided.
 var CALENDLY_URL = "";
@@ -59,4 +92,31 @@ if (CALENDLY_URL) {
   document.getElementById('calendly').appendChild(d);
 }
 </script>
-</body></html>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+(function(){
+var tz=document.getElementById('tz'),now=document.getElementById('tz-now'),date=document.getElementById('b-date'),time=document.getElementById('b-time');
+try{var local=Intl.DateTimeFormat().resolvedOptions().timeZone;
+for(var i=0;i<tz.options.length;i++){if(tz.options[i].value===local){tz.selectedIndex=i;break}}}catch(e){}
+function showNow(){try{now.textContent='Current time in the selected zone: '+new Intl.DateTimeFormat('en-US',{timeZone:tz.value,weekday:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(new Date())+'.'}catch(e){now.textContent=''}}
+tz.addEventListener('change',showNow);showNow();setInterval(showNow,60000);
+var today=new Date(),iso=function(d){return d.toISOString().slice(0,10)};
+date.min=iso(today);var max=new Date(today.getTime()+60*864e5);date.max=iso(max);
+for(var h=8;h<=18;h++){['00','30'].forEach(function(m){if(h===18&&m==='30')return;
+var label=new Date(2000,0,1,h,+m).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+var o=document.createElement('option');o.value=label;o.textContent=label;time.appendChild(o)})}
+var form=document.getElementById('book-form'),status=document.getElementById('book-status'),submit=document.getElementById('book-submit');
+form.addEventListener('submit',function(e){e.preventDefault();
+['b-date','b-time','b-name','b-email'].forEach(function(id){var el=document.getElementById(id);el.setAttribute('aria-invalid',el.checkValidity()?'false':'true')});
+if(!form.checkValidity()){status.className='err';status.textContent='Please add a date, a time, your name and a valid email, then send again.';form.reportValidity();return}
+var zone=tz.options[tz.selectedIndex].text;
+var msg='Free 30-minute call request: '+date.value+' at '+time.value+' ('+zone+'). '+(document.getElementById('b-note').value.trim()||'');
+submit.disabled=true;status.className='';status.textContent='Sending your request...';
+fetch('/api/inquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('b-name').value.trim(),email:document.getElementById('b-email').value.trim(),service:'Free consultation booking',message:msg})})
+.then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,d:d}})})
+.then(function(x){if(x.ok&&x.d.saved){status.className='ok';status.textContent='Thank you. Your call request has been sent. We will confirm your time by email.';form.reset();showNow()}
+else{status.className='err';status.textContent='Sorry, that did not go through. Please WhatsApp us or email primewebconnect1@gmail.com with your preferred time.'}})
+.catch(function(){status.className='err';status.textContent='Sorry, that did not go through. Please WhatsApp us or email primewebconnect1@gmail.com with your preferred time.'})
+.finally(function(){submit.disabled=false})});
+})();
+</script></body></html>
